@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { useSreeVriddhi } from '../context/SreeVriddhiContext'
 
 const SITE = 'https://sree-vriddi.vercel.app'
 const DEFAULT_TITLE = 'Sree Vriddhi | Value, Growth & Asset Awareness'
@@ -45,17 +46,41 @@ function upsertLink(rel, href) {
 
 export default function SEO() {
   const { pathname } = useLocation()
+  const { insights = [], products = [], assetCategories = [] } = useSreeVriddhi()
 
   useEffect(() => {
     const normalizedPath = pathname.length > 1 ? pathname.replace(/\/$/, '') : '/'
     const isPrivate = /^\/(admin|portal|login)(\/|$)/.test(normalizedPath)
     const isForm = /^\/eligibility(\/|$)/.test(normalizedPath)
     const isArticle = normalizedPath.startsWith('/insights/')
+    const isProduct = normalizedPath.startsWith('/products/')
+    const isAsset = normalizedPath.startsWith('/assets/')
+    const slug = normalizedPath.split('/').filter(Boolean).pop()
+    const article = isArticle ? insights.find((item) => item.slug === slug && item.published) : null
+    const product = isProduct ? products.find((item) => item.slug === slug) : null
+    const asset = isAsset ? assetCategories.find((item) => item.slug === slug) : null
     const match = pageMeta.find((page) => page.path === normalizedPath)
-    const title = isArticle ? 'Article | Sree Vriddhi Insights' : (match?.title || DEFAULT_TITLE)
-    const description = isArticle ? 'Read this educational article from Sree Vriddhi. Review source information and consider relevant risks before making a decision.' : (match?.description || DEFAULT_DESCRIPTION)
-    const canonical = `${SITE}${normalizedPath === '/' ? '/' : normalizedPath}`
 
+    let title = match?.title || DEFAULT_TITLE
+    let description = match?.description || DEFAULT_DESCRIPTION
+    if (isArticle && article) {
+      title = `${article.title} | Sree Vriddhi Insights`
+      description = article.excerpt || DEFAULT_DESCRIPTION
+    } else if (isProduct && product) {
+      title = `${product.name} | Sree Vriddhi`
+      description = `${product.description} Review the proposed framework, eligibility, documentation and risk information before making a decision.`
+    } else if (isAsset && asset) {
+      title = `${asset.type} | Asset Information | Sree Vriddhi`
+      description = `${asset.description} Review the documentation, verification requirements and eligibility considerations published by Sree Vriddhi.`
+    } else if (isArticle) {
+      title = 'Insights Article | Sree Vriddhi'
+    } else if (isProduct) {
+      title = 'Product Details | Sree Vriddhi'
+    } else if (isAsset) {
+      title = 'Asset Details | Sree Vriddhi'
+    }
+
+    const canonical = `${SITE}${normalizedPath === '/' ? '/' : normalizedPath}`
     document.title = title
     upsertMeta('name', 'description', description)
     upsertMeta('name', 'robots', isPrivate || isForm ? 'noindex, nofollow' : 'index, follow, max-image-preview:large')
@@ -86,7 +111,7 @@ export default function SEO() {
       logo: `${SITE}/brand/logo-primary.jpeg`,
       description: 'Sree Vriddhi shares information about its business approach, asset sectors, evaluation process and customer support.'
     })
-  }, [pathname])
+  }, [pathname, insights, products, assetCategories])
 
   return null
 }
