@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { SreeVriddhiProvider } from './context/SreeVriddhiContext'
+import SEO from './components/SEO'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import Breadcrumbs from './components/layout/Breadcrumbs'
@@ -77,7 +78,7 @@ function SiteChrome() {
 }
 
 function App() {
-  return <SreeVriddhiProvider><BrowserRouter><ScrollToTop /><div className="compact-site min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]"><WebsiteExperienceLayer /><PolicyLaunchNotice /><SiteChrome /><PWAInstallPrompt /><PersistentExperienceDock /></div></BrowserRouter></SreeVriddhiProvider>
+  return <SreeVriddhiProvider><BrowserRouter><SEO /><ScrollToTop /><div className="compact-site min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]"><WebsiteExperienceLayer /><PolicyLaunchNotice /><SiteChrome /><PWAInstallPrompt /><PersistentExperienceDock /></div></BrowserRouter></SreeVriddhiProvider>
 }
 
 export default App
