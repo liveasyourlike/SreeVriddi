@@ -1,8 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /portal
-Disallow: /login
-Disallow: /eligibility
 
 Sitemap: https://sree-vriddi.vercel.app/sitemap.xml
