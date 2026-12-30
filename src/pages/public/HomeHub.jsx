@@ -66,8 +66,8 @@ export default function HomeHub() {
         <div className="hub-hero-inner">
           <div className="hub-copy">
             <div className="hub-kicker"><span /> THE SREE VRIDDHI EXPERIENCE <b>2026</b></div>
-            <h1>Your value.<br /><em>Our responsibility.</em><br />YOU VALUE. WE GROW. YOU EARN.</h1>
-            <p>Explore Sree Vriddhi’s purpose, all ten investment sectors, the evaluation journey, customer safeguards and support—through one clear, connected experience.</p>
+            <h1>Sree Vriddhi.<br /><em>Your value. Our responsibility.</em><br />YOU VALUE. WE GROW. YOU EARN.</h1>
+            <p>Welcome to the official Sree Vriddhi website. Explore our purpose, asset information, evaluation journey, customer safeguards and support in one clear experience.</p>
             <div className="hub-actions">
               <Link to="/eligibility" className="hub-primary"><FileCheck2 size={17} /> Start evaluation <ArrowRight size={16} /></Link>
               <button type="button" className="hub-secondary" onClick={() => window.dispatchEvent(new CustomEvent('sv-open-chat'))}><Bot size={17} /> Ask Sree Vriddhi AI</button>
