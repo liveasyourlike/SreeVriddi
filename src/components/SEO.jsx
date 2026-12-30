@@ -3,8 +3,8 @@ import { useLocation } from 'react-router-dom'
 import { useSreeVriddhi } from '../context/SreeVriddhiContext'
 
 const SITE = 'https://sree-vriddi.vercel.app'
-const DEFAULT_TITLE = 'Sree Vriddhi | Value, Growth & Asset Awareness'
-const DEFAULT_DESCRIPTION = 'Explore Sree Vriddhi: learn about its approach, asset sectors, evaluation process, customer information and support. Review all details and risks before making a decision.'
+const DEFAULT_TITLE = 'Sree Vriddhi Official Website | About, Asset Information & Contact'
+const DEFAULT_DESCRIPTION = 'Official Sree Vriddhi website. Explore the organisation’s approach, asset information, evaluation process, customer support and published terms. Review all details and risks before making a decision.'
 
 const pageMeta = [
   { path: '/', title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION },
@@ -94,6 +94,22 @@ export default function SEO() {
     upsertMeta('name', 'twitter:title', title)
     upsertMeta('name', 'twitter:description', description)
     upsertLink('canonical', canonical)
+
+    const websiteSchemaId = 'sree-vriddhi-website-schema'
+    let websiteSchema = document.getElementById(websiteSchemaId)
+    if (!websiteSchema) {
+      websiteSchema = document.createElement('script')
+      websiteSchema.id = websiteSchemaId
+      websiteSchema.type = 'application/ld+json'
+      document.head.appendChild(websiteSchema)
+    }
+    websiteSchema.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Sree Vriddhi',
+      alternateName: 'Sree Vriddhi Official Website',
+      url: `${SITE}/`
+    })
 
     const schemaId = 'sree-vriddhi-organization-schema'
     let schema = document.getElementById(schemaId)
