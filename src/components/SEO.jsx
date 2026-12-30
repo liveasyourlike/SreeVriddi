@@ -125,7 +125,9 @@ export default function SEO() {
       name: 'Sree Vriddhi',
       url: SITE,
       logo: `${SITE}/brand/logo-primary.jpeg`,
-      description: 'Sree Vriddhi shares information about its business approach, asset sectors, evaluation process and customer support.'
+      description: 'Official website of Sree Vriddhi, based in Achampet, Telangana. Explore business information, asset sectors, process and customer support.',
+      alternateName: 'Sree Vriddhi Official Website',
+      areaServed: { '@type': 'City', name: 'Achampet, Telangana, India' }
     })
   }, [pathname, insights, products, assetCategories])
 
